@@ -46,119 +46,123 @@
     -webkit-tap-highlight-color:transparent;
   }
   button,input{font:inherit}
+  :root{--step:clamp(50px, 7.4dvh, 60px)}
   .app{
     max-width:520px;
     margin:0 auto;
     min-height:100dvh;
-    padding:14px 14px 10px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:8px;
   }
   @media (min-width:640px){
-    .app{padding-top:22px; gap:12px}
+    .app{padding-top:16px; gap:10px}
   }
-  header{text-align:center; line-height:1.2; padding:2px 0 0}
-  header h1{margin:0; font-size:22px; font-weight:800; letter-spacing:.04em}
+  header{text-align:center; line-height:1.2; padding:0}
+  header h1{margin:0; font-size:20px; font-weight:800; letter-spacing:.04em}
   header h1 .accent-p{color:var(--pink-dark)}
   header h1 .accent-t{color:var(--teal-dark)}
-  header p{margin:3px 0 0; font-size:13px; color:var(--muted); font-weight:700}
-  header p b{color:var(--ink); background:var(--surface); border:1.5px dashed var(--muted); padding:1px 7px; border-radius:999px; font-size:13px}
+  header p{margin:2px 0 0; font-size:12.5px; color:var(--muted); font-weight:700}
+  header p b{color:var(--ink); background:var(--surface); border:1.5px dashed var(--muted); padding:0 7px; border-radius:999px; font-size:12.5px}
 
   /* verdict */
   .verdict{
     background:var(--out-bg);
     border:3px solid var(--out-border);
-    border-radius:28px;
-    padding:12px 14px;
+    border-radius:22px;
+    padding:8px 12px 9px;
     text-align:center;
     box-shadow:var(--shadow);
   }
   .verdict.is-safe{background:var(--safe-bg); border-color:var(--safe-border)}
-  .verdict-top{display:flex; align-items:center; justify-content:center; gap:10px}
-  .verdict-word{font-size:52px; line-height:1; font-weight:800; letter-spacing:.02em}
+  .verdict-top{display:flex; align-items:center; justify-content:center; gap:8px}
+  .verdict-word{font-size:clamp(36px, 5.8dvh, 46px); line-height:1; font-weight:800; letter-spacing:.02em}
   .verdict.is-safe .verdict-word{color:var(--safe)}
   .verdict:not(.is-safe) .verdict-word{color:var(--out)}
-  .verdict-face{font-size:28px; line-height:1}
-  .verdict-total{font-size:14px; font-weight:700; color:var(--muted); margin-top:4px}
-  .verdict-total strong{font-size:26px; color:var(--ink); font-weight:800; letter-spacing:.02em}
-  .verdict-diff{font-size:15px; font-weight:800; margin-top:1px}
-  .bar{height:10px; background:rgba(0,0,0,.08); border-radius:999px; overflow:hidden; margin-top:9px}
+  .verdict-face{font-size:24px; line-height:1}
+  .verdict-total{font-size:13px; font-weight:700; color:var(--muted); margin-top:2px}
+  .verdict-total strong{font-size:23px; color:var(--ink); font-weight:800; letter-spacing:.02em}
+  .verdict-diff{font-size:14px; font-weight:800; margin-top:0}
+  .bar{height:8px; background:rgba(0,0,0,.08); border-radius:999px; overflow:hidden; margin-top:6px}
   .bar i{display:block; height:100%; width:0%; border-radius:999px; transition:width .2s ease}
   .verdict.is-safe .bar i{background:var(--safe)}
   .verdict:not(.is-safe) .bar i{background:var(--out)}
-  .bar-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-weight:700; margin-top:3px}
+  .bar-meta{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-weight:700; margin-top:2px}
 
   /* controls */
-  .controls{display:flex; flex-direction:column; gap:10px}
+  .controls{display:flex; flex-direction:column; gap:8px}
   .card{
     background:var(--surface);
-    border-radius:24px;
-    padding:10px 12px 12px;
+    border-radius:20px;
+    padding:8px 10px 9px;
     box-shadow:var(--shadow);
     border:2.5px solid transparent;
   }
   .card-pink{background:var(--pink-bg); border-color:#ffd1de}
   .card-teal{background:var(--teal-bg); border-color:#bfeee7}
-  .card-head{display:flex; justify-content:space-between; align-items:baseline; padding:0 4px 6px; gap:8px}
-  .card-head .name{font-size:17px; font-weight:800; white-space:nowrap}
+  .card-head{display:flex; justify-content:space-between; align-items:baseline; padding:0 2px 4px; gap:6px}
+  .card-head .name{font-size:15.5px; font-weight:800; white-space:nowrap}
   .card-pink .name{color:var(--pink-dark)}
   .card-teal .name{color:var(--teal-dark)}
-  .card-head .unit{font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap}
-  .card-head .sub{font-size:13px; font-weight:800; white-space:nowrap}
-  .stepper{display:flex; align-items:center; gap:10px}
+  .card-head .unit{font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap}
+  .card-head .sub{font-size:12.5px; font-weight:800; white-space:nowrap}
+  .stepper{display:flex; align-items:center; gap:8px}
   .btn{
-    width:68px; height:68px; flex:0 0 68px;
+    width:var(--step); height:var(--step); flex:0 0 var(--step);
     border-radius:50%; border:none; cursor:pointer;
-    color:#fff; font-size:36px; font-weight:800; line-height:1;
+    color:#fff; font-size:30px; font-weight:800; line-height:1;
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 5px 0 rgba(0,0,0,.12);
+    box-shadow:0 4px 0 rgba(0,0,0,.12);
     touch-action:manipulation; user-select:none;
   }
   .btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.12)}
   .card-pink .btn{background:var(--pink-btn)}
   .card-teal .btn{background:var(--teal-btn)}
   .count{
-    flex:1; background:var(--surface); border-radius:18px; height:68px;
+    flex:1; background:var(--surface); border-radius:14px; height:var(--step);
     display:flex; align-items:center; justify-content:center; gap:2px;
     border:2px solid var(--line);
   }
   .count input{
     width:2.2em; border:none; background:transparent; text-align:center;
-    font-size:38px; font-weight:800; color:var(--ink); padding:0; outline:none;
+    font-size:clamp(30px, 4.8dvh, 36px); font-weight:800; color:var(--ink); padding:0; outline:none;
     -moz-appearance:textfield; appearance:textfield;
   }
   .count input::-webkit-outer-spin-button,.count input::-webkit-inner-spin-button{-webkit-appearance:none}
-  .count span{font-size:16px; font-weight:800; color:var(--muted); margin-top:10px}
+  .count span{font-size:14px; font-weight:800; color:var(--muted); margin-top:8px}
 
   /* per-person breakdown inside each card */
   .breakdown{
-    margin-top:10px;
+    margin-top:7px;
     background:var(--surface);
     border:2px solid var(--line);
-    border-radius:16px;
-    padding:8px 12px;
+    border-radius:13px;
+    padding:5px 10px;
     display:flex;
     flex-direction:column;
-    gap:4px;
+    gap:1px;
   }
   .breakdown .brow{
     display:flex; justify-content:space-between; align-items:baseline; gap:8px;
-    font-size:13.5px; font-weight:700; color:var(--muted);
+    font-size:12.5px; font-weight:700; color:var(--muted);
   }
-  .breakdown .brow .bval{font-size:16px; font-weight:800; color:var(--ink); white-space:nowrap}
-  .breakdown .brow.main{border-top:1.5px dashed var(--line); padding-top:5px; margin-top:2px}
-  .breakdown .brow.main>span:first-child{font-size:12.5px}
-  .breakdown .brow.main .bval{font-size:19px}
+  .breakdown .brow>span:first-child{min-width:0}
+  .breakdown .brow .bval{font-size:15px; font-weight:800; color:var(--ink); white-space:nowrap}
+  .breakdown .brow.main{border-top:1.5px dashed var(--line); padding-top:4px; margin-top:1px}
+  .breakdown .brow.main>span:first-child{font-size:min(11.8px, 3.2vw); letter-spacing:-.02em; white-space:nowrap}
+  .breakdown .brow:not(.main)>span:first-child{font-size:min(12.5px, 3.5vw); white-space:nowrap}
+  .breakdown .brow.main .bval{font-size:17px}
   .card-pink .brow.main .bval{color:var(--pink-dark)}
   .card-teal .brow.main .bval{color:var(--teal-dark)}
   .breakdown .brow .bval.neg{color:var(--out) !important}
 
   /* hint */
   .hint{
-    text-align:center; font-size:13.5px; font-weight:700; line-height:1.45;
+    margin:0;
+    text-align:center; font-size:12.8px; font-weight:700; line-height:1.35;
     background:var(--surface); border:1.5px dashed #e8c9a8; border-radius:999px;
-    padding:7px 12px; color:var(--ink);
+    padding:5px 10px; color:var(--ink);
   }
   .hint b{color:var(--pink-dark)}
   .hint b.t{color:var(--teal-dark)}
@@ -166,12 +170,12 @@
   .mini-actions{display:flex; justify-content:center; gap:8px; flex-wrap:wrap}
   .mini-actions button{
     border:1.5px solid var(--line); background:var(--surface); color:var(--muted);
-    font-size:12.5px; font-weight:700; padding:6px 14px; border-radius:999px; cursor:pointer; min-height:40px;
+    font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; cursor:pointer; min-height:34px;
   }
   .mini-actions button:active{transform:translateY(1px)}
 
-  details{margin-top:auto; background:var(--surface); border-radius:16px; border:1px solid var(--line); padding:8px 12px}
-  details summary{font-size:13px; font-weight:700; color:var(--muted); cursor:pointer; list-style:none; text-align:center; min-height:36px; display:flex; align-items:center; justify-content:center}
+  details{margin-top:auto; background:var(--surface); border-radius:16px; border:1px solid var(--line); padding:6px 12px}
+  details summary{font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer; list-style:none; text-align:center; min-height:30px; display:flex; align-items:center; justify-content:center}
   details summary::-webkit-details-marker{display:none}
   .detail-body{font-size:12.5px; line-height:1.65; color:var(--muted); padding:6px 2px 4px; border-top:1px dashed var(--line); margin-top:6px}
   .detail-body b{color:var(--ink)}
@@ -182,13 +186,25 @@
   .detail-body .closing{font-weight:800; color:var(--pink-dark); font-size:13.5px; text-align:center; margin-top:12px}
 
   @media (max-height:700px){
-    .app{gap:8px; padding-top:10px}
-    .verdict-word{font-size:44px}
-    .verdict{padding:9px 12px}
-    .btn{width:60px;height:60px;flex-basis:60px;font-size:32px}
-    .count{height:60px}
-    .count input{font-size:34px}
-    header h1{font-size:20px}
+    :root{--step:48px}
+    .app{gap:6px; padding-top:8px}
+    .verdict-word{font-size:34px}
+    .verdict{padding:6px 10px 7px}
+    .verdict-total strong{font-size:21px}
+    .btn{font-size:28px}
+    .count input{font-size:29px}
+    header h1{font-size:18px}
+    header p{font-size:12px}
+    .card{padding:6px 9px 7px}
+    .breakdown{margin-top:5px; padding:4px 9px}
+    .hint{font-size:12px; padding:4px 8px}
+  }
+  @media (max-height:600px){
+    :root{--step:44px}
+    .verdict-word{font-size:30px}
+    .verdict-face{font-size:20px}
+    .bar{margin-top:4px}
+    .card-head .name{font-size:14.5px}
   }
 </style>
 </head>
